@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://isaevmotors.com/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://isaevmotors.com/"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://isaevmotors.com/kk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://isaevmotors.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://isaevmotors.com/"/>
+  </url>
+  <url>
+    <loc>https://isaevmotors.com/kk/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://isaevmotors.com/"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://isaevmotors.com/kk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://isaevmotors.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://isaevmotors.com/"/>
+  </url>
+  <url>
+    <loc>https://isaevmotors.com/en/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://isaevmotors.com/"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://isaevmotors.com/kk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://isaevmotors.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://isaevmotors.com/"/>
+  </url>
+</urlset>

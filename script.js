@@ -9,6 +9,12 @@
   const saveData = !!(navigator.connection && navigator.connection.saveData);
 
   root.classList.add('js');
+
+  /* Язык страницы задан в <html lang> (страницы /, /kk/, /en/ собирает scripts/build-langs.mjs).
+     Здесь переводы нужны только для строк, которые создаёт скрипт. */
+  const dict = window.I18N || { ru: {} };
+  const lang = LANGS.includes(root.lang) ? root.lang : 'ru';
+  const t = (k) => (dict[lang] && dict[lang][k]) ?? dict.ru[k] ?? k;
   $('#year').textContent = new Date().getFullYear();
 
   /* ================= Ролики доставок =================
@@ -47,7 +53,7 @@
     }
     if (full) {
       card.classList.add('has-full');
-      $('.reel-link', card).setAttribute('data-i18n', 'deliveries.watch');
+      $('.reel-link', card).innerHTML = t('deliveries.watch');
       card.addEventListener('click', (e) => {
         e.preventDefault();
         playerInsta.href = card.href;
@@ -85,58 +91,16 @@
   player.addEventListener('click', (e) => { if (e.target === player) player.close(); });
 
   /* ================= Языки ================= */
-  const dict = window.I18N || { ru: {} };
-  // Русский текст берём из самой страницы
-  const ru = dict.ru;
-  $$('[data-i18n]').forEach((el) => {
-    const k = el.dataset.i18n;
-    if (!(k in ru)) ru[k] = el.tagName === 'TITLE' ? el.textContent : el.innerHTML;
-  });
-  $$('[data-i18n-attr]').forEach((el) => {
-    el.dataset.i18nAttr.split(';').forEach((pair) => {
-      const [attr, k] = pair.split(':');
-      if (!(k in ru)) ru[k] = el.getAttribute(attr) || '';
-    });
-  });
-
-  let lang = LANGS.includes(root.lang) ? root.lang : 'ru';
-  const t = (k) => {
-    const v = (dict[lang] && dict[lang][k]) ?? ru[k] ?? k;
-    return v;
-  };
-  const listHtml = (k, v) => {
-    const spans = v.map((w) => `<span>${w}</span>`).join('');
-    return k === 'ticker' ? spans + spans : spans; // бегущей строке нужна двойная лента
-  };
-
   const burger = $('#burger');
   const menu = $('#menu');
 
-  function applyLang(next, persist) {
-    lang = LANGS.includes(next) ? next : 'ru';
-    root.lang = lang;
-    $$('[data-i18n]').forEach((el) => {
-      const k = el.dataset.i18n;
-      const v = t(k);
-      if (el.tagName === 'TITLE') el.textContent = v;
-      else el.innerHTML = Array.isArray(v) ? listHtml(k, v) : v;
+  // Выбор языка запоминаем: с главной посетителя потом сразу ведёт на его язык
+  $$('[data-lang]').forEach((a) => {
+    if (a.dataset.lang === lang) a.setAttribute('aria-current', 'page');
+    a.addEventListener('click', () => {
+      try { localStorage.setItem(LANG_KEY, a.dataset.lang); } catch (_) { /* работает и без хранилища */ }
     });
-    $$('[data-i18n-attr]').forEach((el) => {
-      el.dataset.i18nAttr.split(';').forEach((pair) => {
-        const [attr, k] = pair.split(':');
-        el.setAttribute(attr, t(k));
-      });
-    });
-    $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    burger.setAttribute('aria-label', t(menu.hidden ? 'menu.open' : 'menu.close'));
-    if (!err.hidden && err.dataset.key) err.textContent = t(err.dataset.key);
-    if (persist) {
-      try { localStorage.setItem(LANG_KEY, lang); } catch (_) { /* работает и без хранилища */ }
-    }
-    root.classList.remove('i18n-wait');
-  }
-
-  $$('[data-lang]').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang, true)));
+  });
 
   /* ================= Шапка и меню ================= */
   const top = $('#top');
@@ -247,5 +211,5 @@
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
   });
 
-  applyLang(lang, false);
+  burger.setAttribute('aria-label', t('menu.open'));
 })();

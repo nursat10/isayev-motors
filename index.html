@@ -6,15 +6,21 @@
   <title data-i18n="meta.title">IsaevMotors — автомобили из Кореи, ОАЭ, Китая, Японии и США под ключ</title>
   <meta name="description" data-i18n-attr="content:meta.description" content="IsaevMotors — подбор, проверка, выкуп и доставка автомобилей из Кореи, ОАЭ (Дубая), Китая, Японии и США в Казахстан и Россию. Прозрачный расчёт под ключ до покупки.">
   <meta name="theme-color" content="#0d0f14">
-  <meta property="og:title" content="IsaevMotors — автомобиль из-за рубежа под ключ">
-  <meta property="og:description" content="Подбор, проверка, выкуп и доставка авто из Кореи, ОАЭ, Китая, Японии и США в Казахстан и Россию.">
+  <meta property="og:title" data-i18n-attr="content:meta.title" content="IsaevMotors — автомобили из Кореи, ОАЭ, Китая, Японии и США под ключ">
+  <meta property="og:description" data-i18n-attr="content:meta.description" content="IsaevMotors — подбор, проверка, выкуп и доставка автомобилей из Кореи, ОАЭ (Дубая), Китая, Японии и США в Казахстан и Россию. Прозрачный расчёт под ключ до покупки.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://isaevmotors.com/">
+  <meta property="og:site_name" content="IsaevMotors">
+  <meta property="og:locale" content="ru_RU" data-page="locale">
+  <meta property="og:url" content="https://isaevmotors.com/" data-page="url">
   <meta property="og:image" content="https://isaevmotors.com/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://isaevmotors.com/">
+  <link rel="canonical" href="https://isaevmotors.com/" data-page="url">
+  <link rel="alternate" hreflang="ru" href="https://isaevmotors.com/">
+  <link rel="alternate" hreflang="kk" href="https://isaevmotors.com/kk/">
+  <link rel="alternate" hreflang="en" href="https://isaevmotors.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://isaevmotors.com/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -23,15 +29,39 @@
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
-    // Язык выбираем до отрисовки, чтобы не мигал русский текст
+    // У каждого языка своя страница: /, /kk/, /en/.
+    // С главной переводим на язык, который посетитель выбрал раньше; ?lang=kk|en — старые ссылки.
     (function () {
-      var l = new URLSearchParams(location.search).get('lang');
-      try { l = l || localStorage.getItem('isaevmotors-language'); } catch (e) {}
-      if (!l) { var n = (navigator.language || '').toLowerCase(); l = n.indexOf('kk') === 0 ? 'kk' : (n.indexOf('en') === 0 ? 'en' : 'ru'); }
-      if (l !== 'ru' && l !== 'kk' && l !== 'en') l = 'ru';
-      document.documentElement.lang = l;
-      if (l !== 'ru') document.documentElement.classList.add('i18n-wait');
+      var here = document.documentElement.lang, p = new URLSearchParams(location.search).get('lang'), want = p;
+      if (!want) { try { want = localStorage.getItem('isaevmotors-language'); } catch (e) {} }
+      if (/^(ru|kk|en)$/.test(want || '') && want !== here && (p || here === 'ru')) location.replace(want === 'ru' ? '/' : '/' + want + '/');
     })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoDealer",
+    "name": "IsaevMotors",
+    "url": "https://isaevmotors.com/",
+    "logo": "https://isaevmotors.com/assets/logo.png",
+    "image": "https://isaevmotors.com/assets/og.jpg",
+    "description": "Подбор, проверка, выкуп и доставка автомобилей из Кореи, ОАЭ, Китая, Японии и США в Казахстан и Россию.",
+    "telephone": "+7 777 888 00 96",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "мкр. Самал-2, 111, БЦ «Самал Тауэрс»",
+      "addressLocality": "Алматы",
+      "addressCountry": "KZ"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "00:00",
+      "closes": "23:59"
+    },
+    "areaServed": ["KZ", "RU"],
+    "sameAs": ["https://www.instagram.com/isaev_motors_/"]
+  }
   </script>
 </head>
 <body>
@@ -49,7 +79,7 @@
       <a href="#contact" data-i18n="nav.contact">Контакты</a>
     </nav>
     <div class="lang" role="group" data-i18n-attr="aria-label:a11y.lang" aria-label="Язык сайта">
-      <button type="button" data-lang="ru" lang="ru" aria-label="Русский">RU</button><button type="button" data-lang="kk" lang="kk" aria-label="Қазақша">KZ</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      <a href="/" data-lang="ru" hreflang="ru" lang="ru" aria-label="Русский">RU</a><a href="/kk/" data-lang="kk" hreflang="kk" lang="kk" aria-label="Қазақша">KZ</a><a href="/en/" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
     </div>
     <a class="top-phone" href="tel:+77778880096">+7 777 888-00-96</a>
     <a class="btn btn-red btn-sm top-cta" href="#contact" data-i18n="nav.request">Оставить заявку</a>

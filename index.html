@@ -1,1128 +1,367 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
-    <title data-i18n="page.title"
-      >IsaevMotors — доставка авто из Кореи, Дубая, Китая, Японии и США</title
-    >
-    <!-- Добавьте путь к favicon при необходимости. -->
-    <meta
-      name="description"
-      content="IsaevMotors — подбор и доставка автомобилей из Кореи, ОАЭ (Дубая), Китая, Японии и США в Казахстан и Россию. Проверка, покупка и оформление под ключ."
-      data-i18n-content="page.description"
-    />
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="meta.title">IsaevMotors — автомобили из Кореи, ОАЭ, Китая, Японии и США под ключ</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="IsaevMotors — подбор, проверка, выкуп и доставка автомобилей из Кореи, ОАЭ (Дубая), Китая, Японии и США в Казахстан и Россию. Прозрачный расчёт под ключ до покупки.">
+  <meta name="theme-color" content="#0d0f14">
+  <meta property="og:title" content="IsaevMotors — автомобиль из-за рубежа под ключ">
+  <meta property="og:description" content="Подбор, проверка, выкуп и доставка авто из Кореи, ОАЭ, Китая, Японии и США в Казахстан и Россию.">
+  <meta property="og:image" content="assets/logo.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Язык выбираем до отрисовки, чтобы не мигал русский текст
+    (function () {
+      var l = new URLSearchParams(location.search).get('lang');
+      try { l = l || localStorage.getItem('isaevmotors-language'); } catch (e) {}
+      if (!l) { var n = (navigator.language || '').toLowerCase(); l = n.indexOf('kk') === 0 ? 'kk' : (n.indexOf('en') === 0 ? 'en' : 'ru'); }
+      if (l !== 'ru' && l !== 'kk' && l !== 'en') l = 'ru';
+      document.documentElement.lang = l;
+      if (l !== 'ru') document.documentElement.classList.add('i18n-wait');
+    })();
+  </script>
+</head>
+<body>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <!-- =========================================================
-       ШАПКА И НАВИГАЦИЯ
-       ========================================================= -->
-    <header>
-      <div class="nav">
-        <a
-          href="#home"
-          class="wordmark"
-          aria-label="IsaevMotors — на главную"
-          data-i18n-aria-label="a11y.home"
-        >
-          <span class="brand-text">Isaev<span>Motors</span></span>
-        </a>
-
-        <nav
-          class="nav-links"
-          aria-label="Основная навигация"
-          data-i18n-aria-label="a11y.navigation"
-        >
-          <a href="#how" data-i18n="nav.process">Этапы работы</a>
-          <a href="#deliveries" data-i18n="nav.deliveries">Доставки</a>
-          <a href="#about" data-i18n="nav.about">О компании</a>
-          <a href="#contact" data-i18n="nav.contact">Контакты</a>
-        </nav>
-
-        <div class="header-actions">
-          <div
-            class="language-switch"
-            role="group"
-            aria-label="Язык сайта"
-            data-i18n-aria-label="language.label"
-            ><button
-              type="button"
-              class="language-button"
-              data-language="ru"
-              lang="ru"
-              aria-label="Русский"
-              aria-pressed="true"
-              >RU</button
-            ><button
-              type="button"
-              class="language-button"
-              data-language="kk"
-              lang="kk"
-              aria-label="Қазақша"
-              aria-pressed="false"
-              >KZ</button
-            ><button
-              type="button"
-              class="language-button"
-              data-language="en"
-              lang="en"
-              aria-label="English"
-              aria-pressed="false"
-              >EN</button
-            ></div
-          >
-          <select
-            class="language-select"
-            aria-label="Язык сайта"
-            data-i18n-aria-label="language.label"
-            ><option value="ru" lang="ru">RU — Русский</option
-            ><option value="kk" lang="kk">KZ — Қазақша</option
-            ><option value="en" lang="en">EN — English</option></select
-          >
-          <a href="#contact" class="nav-cta" data-i18n="nav.request"
-            >Оставить заявку</a
-          >
-
-          <button
-            class="burger"
-            id="burgerBtn"
-            aria-label="Открыть меню"
-            aria-expanded="false"
-            aria-controls="mobileMenu"
-            data-i18n-aria-label="menu.open"
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- =========================================================
-       МОБИЛЬНОЕ МЕНЮ
-       ========================================================= -->
-    <nav
-      class="mobile-menu"
-      id="mobileMenu"
-      aria-label="Мобильная навигация"
-      inert
-      data-i18n-aria-label="a11y.mobileNavigation"
-    >
-      <a href="#how" data-i18n="nav.process">Этапы работы</a>
+<!-- ================= Шапка ================= -->
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a href="#home" class="wm" data-i18n-attr="aria-label:a11y.home" aria-label="IsaevMotors — на главную">Isaev<em>Motors</em></a>
+    <nav class="nav" data-i18n-attr="aria-label:a11y.nav" aria-label="Основная навигация">
+      <a href="#process" data-i18n="nav.process">Как работаем</a>
+      <a href="#offer" data-i18n="nav.offer">Расчёт</a>
+      <a href="#countries" data-i18n="nav.countries">Страны</a>
       <a href="#deliveries" data-i18n="nav.deliveries">Доставки</a>
-      <a href="#about" data-i18n="nav.about">О компании</a>
+      <a href="#faq" data-i18n="nav.faq">Вопросы</a>
       <a href="#contact" data-i18n="nav.contact">Контакты</a>
-      <a href="#contact" class="btn-primary" data-i18n="nav.request"
-        >Оставить заявку</a
-      >
-      <div class="mobile-language"
-        ><span data-i18n="language.label">Язык сайта</span
-        ><div
-          class="language-switch"
-          role="group"
-          aria-label="Язык сайта"
-          data-i18n-aria-label="language.label"
-          ><button
-            type="button"
-            class="language-button"
-            data-language="ru"
-            lang="ru"
-            aria-label="Русский"
-            aria-pressed="true"
-            >RU</button
-          ><button
-            type="button"
-            class="language-button"
-            data-language="kk"
-            lang="kk"
-            aria-label="Қазақша"
-            aria-pressed="false"
-            >KZ</button
-          ><button
-            type="button"
-            class="language-button"
-            data-language="en"
-            lang="en"
-            aria-label="English"
-            aria-pressed="false"
-            >EN</button
-          ></div
-        ></div
-      >
     </nav>
+    <div class="lang" role="group" data-i18n-attr="aria-label:a11y.lang" aria-label="Язык сайта">
+      <button type="button" data-lang="ru" lang="ru" aria-label="Русский">RU</button><button type="button" data-lang="kk" lang="kk" aria-label="Қазақша">KZ</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    </div>
+    <a class="top-phone" href="tel:+77778880096">+7 777 888-00-96</a>
+    <a class="btn btn-red btn-sm top-cta" href="#contact" data-i18n="nav.request">Оставить заявку</a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+  <nav class="menu" id="menu" data-i18n-attr="aria-label:a11y.navMobile" aria-label="Мобильное меню" hidden>
+    <a href="#process" data-i18n="nav.process">Как работаем</a>
+    <a href="#offer" data-i18n="nav.offer">Расчёт</a>
+    <a href="#countries" data-i18n="nav.countries">Страны</a>
+    <a href="#deliveries" data-i18n="nav.deliveries">Доставки</a>
+    <a href="#faq" data-i18n="nav.faq">Вопросы</a>
+    <a href="#contact" data-i18n="nav.contact">Контакты</a>
+    <a class="btn btn-red" href="#contact" data-i18n="nav.request">Оставить заявку</a>
+    <a class="menu-phone" href="tel:+77778880096">+7 777 888-00-96 · 24/7</a>
+  </nav>
+</header>
 
-    <!-- =========================================================
-       ПЕРВЫЙ ЭКРАН
-       ========================================================= -->
-    <section class="hero" id="home">
-      <div class="hero-inner">
-        <div>
-          <div class="hero-eyebrow-note" data-i18n="hero.eyebrow"
-            >МЕЖДУНАРОДНАЯ ДОСТАВКА АВТО</div
-          >
-
-          <h1 data-i18n-html="hero.title"
-            >Автомобиль<br />из-за рубежа.<br /><em>Под ключ.</em></h1
-          >
-
-          <p class="lead" data-i18n="hero.description">
-            Подбираем, проверяем, выкупаем и доставляем автомобили из Кореи, ОАЭ
-            (Дубая), Китая, Японии и США в Казахстан и Россию. Согласовываем
-            бюджет, маршрут и документы до покупки.
-          </p>
-
-          <div class="hero-cta-row">
-            <a href="#contact" class="btn-primary"
-              ><span data-i18n="action.estimate">Рассчитать стоимость</span>
-              <span class="arrow-ne" aria-hidden="true"></span></a
-            >
-          </div>
-        </div>
-
-        <div class="hero-visual"
-          ><img
-            class="hero-brand"
-            src=""
-            alt="Автомобиль"
-            data-i18n-alt="message.car"
-          /><div class="hero-art" aria-hidden="true"
-            ><span class="hero-watermark">GLOBAL.</span
-            ><svg
-              viewBox="0 0 900 410"
-              fill="none"
-              aria-hidden="true"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <defs>
-                <linearGradient
-                  id="paint"
-                  x1="430"
-                  y1="100"
-                  x2="450"
-                  y2="320"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stop-color="#8b94a3" />
-                  <stop offset=".22" stop-color="#3f4856" />
-                  <stop offset=".62" stop-color="#252d39" />
-                  <stop offset="1" stop-color="#101720" />
-                </linearGradient>
-                <linearGradient
-                  id="glass"
-                  x1="480"
-                  y1="140"
-                  x2="510"
-                  y2="234"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stop-color="#263445" />
-                  <stop offset="1" stop-color="#0b1019" />
-                </linearGradient>
-              </defs>
-              <ellipse
-                cx="463"
-                cy="343"
-                rx="355"
-                ry="17"
-                fill="#090c11"
-                opacity=".65"
-              />
-              <path
-                d="M86 292 98 244 172 226 266 164Q285 150 340 149H500Q546 151 611 219L734 236Q780 242 811 272L819 310 792 324 106 324 79 311Z"
-                fill="url(#paint)"
-                stroke="#929bad"
-                stroke-width="1.2"
-              />
-              <path
-                d="m197 225 82-58q17-10 62-10h148q48 1 104 66Z"
-                fill="url(#glass)"
-                stroke="#939cac"
-                stroke-width="1.1"
-              />
-              <path
-                d="m351 157-16 68M486 157l34 68"
-                stroke="#6f7a8e"
-                stroke-width="4"
-              />
-              <path
-                d="m100 253 180-19 319-1 128 17M347 235l-3 75M603 235l23 62"
-                stroke="#bcc3cf"
-                stroke-opacity=".2"
-              />
-              <path d="m101 276 117-7 11-15-126 8Z" fill="#d5dce7" />
-              <path d="m735 254 56 12 10 11-80-5Z" fill="#ef2637" />
-              <path
-                d="m91 302 102-5M743 306l69-8"
-                stroke="#768194"
-                stroke-width="2"
-              />
-              <path
-                d="m421 246 26 0m89 0h23"
-                stroke="#8e98a8"
-                stroke-width="3"
-                stroke-linecap="round"
-              />
-              <path
-                d="m133 325q-2-74 66-77 70 0 72 77m335 0q-3-76 64-78 72 0 75 78"
-                fill="#10151e"
-              />
-              <circle
-                cx="201"
-                cy="312"
-                r="48"
-                fill="#0a0d14"
-                stroke="#303a4b"
-                stroke-width="6"
-              />
-              <circle
-                cx="201"
-                cy="312"
-                r="31"
-                fill="#364152"
-                stroke="#a7b0be"
-                stroke-width="2"
-              />
-              <path
-                d="m201 282v60m-30-30h60m-51-21 42 42m-42 0 42-42"
-                stroke="#8b95a6"
-                stroke-width="3"
-              />
-              <circle cx="201" cy="312" r="9" fill="#1c2636" />
-              <circle
-                cx="675"
-                cy="312"
-                r="48"
-                fill="#0a0d14"
-                stroke="#303a4b"
-                stroke-width="6"
-              />
-              <circle
-                cx="675"
-                cy="312"
-                r="31"
-                fill="#364152"
-                stroke="#a7b0be"
-                stroke-width="2"
-              />
-              <path
-                d="m675 282v60m-30-30h60m-51-21 42 42m-42 0 42-42"
-                stroke="#8b95a6"
-                stroke-width="3"
-              />
-              <circle cx="675" cy="312" r="9" fill="#1c2636" />
-              <path d="M269 320h337" stroke="#ef2637" stroke-width="2" />
-              <path
-                d="m571 223 15-12 25 4 3 14"
-                fill="#283240"
-                stroke="#7d899c"
-              /></svg></div
-          ><div class="hero-country"
-            ><strong>KR · AE · CN · JP · US</strong> <span class="arrow-e" aria-hidden="true"></span>
-            <strong>KZ / RU</strong></div
-          ><span class="hero-corner arrow-ne" aria-hidden="true"></span
-          ><div class="visual-label"
-            ><span data-i18n="hero.brandCaption">ISAEVMOTORS / ИМПОРТ АВТО</span
-            ><b data-i18n-html="hero.caption"
-              >Ваш выбор.<br />Наше сопровождение.</b
-            ></div
-          ></div
-        >
+<main>
+<!-- ================= Первый экран ================= -->
+<section class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <div class="pill"><span class="dot"></span><span data-i18n="hero.pill">Международная доставка авто · на связи 24/7</span></div>
+      <h1 data-i18n="hero.title">Автомобиль <span class="nw">из-за</span>&nbsp;рубежа. <em>Под&nbsp;ключ.</em></h1>
+      <p class="lead" data-i18n="hero.lead">Подбираем, проверяем, выкупаем и доставляем автомобили из&nbsp;Кореи, ОАЭ, Китая, Японии и&nbsp;США в&nbsp;Казахстан и&nbsp;Россию. Бюджет, маршрут и&nbsp;документы согласовываем до&nbsp;покупки.</p>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="#contact"><span data-i18n="action.estimate">Рассчитать стоимость</span> <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="https://wa.me/77778880096" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span data-i18n="action.whatsapp">Написать в WhatsApp</span>
+        </a>
       </div>
-      <div class="wrap route-wrap"
-        ><div class="route-panel">
-          <div class="cap" data-i18n="route.label">Откуда привозим</div
-          ><div class="route-points"
-            ><div
-              class="route-origins"
-              aria-label="Страны и города отправления"
-              data-i18n-aria-label="a11y.origins"
-              ><span class="origin-chip" data-i18n="country.korea">Корея</span
-              ><span class="origin-chip" data-i18n="country.dubaiChip"
-                >ОАЭ · Дубай</span
-              ><span class="origin-chip" data-i18n="country.china">Китай</span
-              ><span class="origin-chip" data-i18n="country.japan">Япония</span
-              ><span class="origin-chip" data-i18n="country.usa">США</span></div
-            ><span class="route-arrow arrow-e" aria-hidden="true"></span
-            ><strong class="route-destination" data-i18n="route.destination"
-              >Казахстан / Россия</strong
-            ></div
-          >
-        </div>
+      <ul class="hero-facts">
+        <li><b>5</b><span data-i18n="fact.countries">стран для подбора</span></li>
+        <li><b>KZ / RU</b><span data-i18n="fact.delivery">доставка и оформление</span></li>
+        <li><b data-i18n="fact.beforeTitle">До покупки</b><span data-i18n="fact.before">осмотр и полный расчёт</span></li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <div class="glow" aria-hidden="true"></div>
+      <img src="assets/logo.webp" width="900" height="617" data-i18n-attr="alt:a11y.logo" alt="Логотип IsaevMotors: флаги Китая, Кореи, США, Японии и ОАЭ над силуэтом автомобиля" fetchpriority="high"
+           onerror="this.onerror=null;this.src='assets/logo.png'">
+      <div class="route-card">
+        <div class="rc-from"><span>KR</span><span>AE</span><span>CN</span><span>JP</span><span>US</span></div>
+        <div class="rc-line" aria-hidden="true"><i></i></div>
+        <div class="rc-to">KZ / RU</div>
       </div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" data-i18n="ticker">
+      <span>Подбор</span><span>Проверка</span><span>Выкуп</span><span>Доставка</span><span>Растаможка</span><span>Регистрация</span><span>Ключи</span>
+      <span>Подбор</span><span>Проверка</span><span>Выкуп</span><span>Доставка</span><span>Растаможка</span><span>Регистрация</span><span>Ключи</span>
+    </div>
+  </div>
+</section>
 
-      <div class="stats">
-        <div class="wrap">
-          <div class="stat">
-            <div class="stat-num" data-i18n="stat.selection">Подбор</div>
-            <div class="stat-label" data-i18n="stat.selectionText"
-              >под ваш бюджет и требования</div
-            >
-          </div>
-          <div class="stat">
-            <div class="stat-num" data-i18n="stat.inspection">Проверка</div>
-            <div class="stat-label" data-i18n="stat.inspectionText"
-              >до согласования покупки</div
-            >
-          </div>
-          <div class="stat">
-            <div class="stat-num" data-i18n="stat.shipping">Доставка</div>
-            <div class="stat-label" data-i18n="stat.shippingText"
-              >с сопровождением документов</div
-            >
-          </div>
-          <div class="stat">
-            <div class="stat-num" data-i18n="stat.turnkey">Под ключ</div>
-            <div class="stat-label" data-i18n="stat.turnkeyText"
-              >от заявки до передачи ключей</div
-            >
-          </div>
-        </div>
+<!-- ================= Этапы ================= -->
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" data-i18n="process.eyebrow">01 · Как мы работаем</div>
+      <h2 data-i18n="process.title">От заявки до&nbsp;ключей&nbsp;— <span class="muted">вы видите машину и&nbsp;цену на&nbsp;каждом этапе.</span></h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal"><span class="step-n">01</span><h3 data-i18n="process.s1">Заявка</h3><p data-i18n="process.s1t">Марка, модель, год, комплектация и бюджет. По ним формируем критерии поиска.</p></li>
+      <li class="step reveal"><span class="step-n">02</span><h3 data-i18n="process.s2">Подбор за рубежом</h3><p data-i18n="process.s2t">Ищем варианты на площадках и у продавцов в Корее, ОАЭ, Китае, Японии или США.</p></li>
+      <li class="step reveal"><span class="step-n">03</span><h3 data-i18n="process.s3">Осмотр и выкуп</h3><p data-i18n="process.s3t">Независимая диагностика и отчёт. Выкупаем только после вашего подтверждения.</p></li>
+      <li class="step reveal"><span class="step-n">04</span><h3 data-i18n="process.s4">Доставка</h3><p data-i18n="process.s4t">Морская и/или наземная перевозка. Маршрут и сроки согласовываем по заказу.</p></li>
+      <li class="step reveal"><span class="step-n">05</span><h3 data-i18n="process.s5">Растаможка и выдача</h3><p data-i18n="process.s5t">Оформляем документы и передаём автомобиль в согласованном месте.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= Прозрачный расчёт ================= -->
+<section class="sec sec-dark" id="offer">
+  <div class="wrap offer">
+    <div class="offer-copy reveal">
+      <div class="eyebrow" data-i18n="offer.eyebrow">02 · Прозрачный расчёт</div>
+      <h2 data-i18n="offer.title">Коммерческое предложение по&nbsp;каждой машине. <span class="muted">До того, как деньги уходят продавцу.</span></h2>
+      <p class="lead" data-i18n="offer.lead">По каждому подходящему автомобилю вы получаете PDF: фото, характеристики, комплектацию на&nbsp;русском, отчёт осмотра и&nbsp;расчёт стоимости под ключ по&nbsp;статьям.</p>
+      <ul class="checks">
+        <li data-i18n="offer.c1">Все расходы по строкам — без «прочих платежей»</li>
+        <li data-i18n="offer.c2">Курс фиксируем в документе на дату расчёта</li>
+        <li data-i18n="offer.c3">История, осмотр и толщина ЛКП, если есть отчёт</li>
+        <li data-i18n="offer.c4">Удобно открыть на телефоне и переслать в мессенджере</li>
+      </ul>
+      <a class="btn btn-red" href="#contact"><span data-i18n="offer.cta">Получить расчёт</span> <span class="arr">→</span></a>
+    </div>
+
+    <div class="doc reveal" data-i18n-attr="aria-label:offer.docLabel" aria-label="Пример структуры коммерческого предложения">
+      <div class="doc-top">
+        <span class="wm wm-sm">Isaev<em>Motors</em></span>
+        <span class="doc-tag" data-i18n="offer.docTag">Коммерческое предложение</span>
       </div>
-    </section>
-
-    <!-- =========================================================
-       УСЛУГИ
-       ========================================================= -->
-    <section class="services section-pad" id="services"
-      ><div class="wrap"
-        ><div class="section-top"
-          ><div
-            ><div class="eyebrow" data-i18n="services.eyebrow"
-              >01 / НАШИ УСЛУГИ</div
-            ><h2 data-i18n-html="services.title"
-              >Весь путь —<br />в одних руках.</h2
-            ></div
-          ><p data-i18n="services.description"
-            >От поиска подходящего автомобиля до доставки. Вы согласовываете
-            решения, мы сопровождаем каждый этап.</p
-          ></div
-        ><div class="service-grid"
-          ><article
-            ><span class="service-no">01</span
-            ><h3 data-i18n="services.selection">Подбор автомобиля</h3
-            ><p data-i18n="services.selectionText"
-              >Ищем модель по вашему бюджету, комплектации и пожеланиям.
-              Сравниваем предложения продавцов и площадок в выбранной стране.</p
-            ></article
-          ><article
-            ><span class="service-no">02</span
-            ><h3 data-i18n="services.inspection">Проверка и покупка</h3
-            ><p data-i18n="services.inspectionText"
-              >Осмотр, история автомобиля и отчёт перед выкупом. Покупка после
-              согласования с вами.</p
-            ></article
-          ><article
-            ><span class="service-no">03</span
-            ><h3 data-i18n="services.delivery">Доставка под ключ</h3
-            ><p data-i18n="services.deliveryText"
-              >Организация перевозки, таможенное оформление и документы. Маршрут
-              и сроки согласовываем по заказу.</p
-            ></article
-          ></div
-        ></div
-      ></section
-    >
-
-    <!-- =========================================================
-       ЭТАПЫ РАБОТЫ
-       ========================================================= -->
-    <section class="how section-pad" id="how">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow" data-i18n="process.eyebrow"
-            >02 / ЭТАПЫ РАБОТЫ</div
-          ><h2 data-i18n-html="process.title"
-            >От вашего запроса<br />до ваших ключей.</h2
-          >
-          <p data-i18n="process.description">
-            Процесс построен так, чтобы вы видели автомобиль и цену на каждом
-            этапе — до того, как деньги уходят продавцу.
-          </p>
-        </div>
-
-        <div class="steps">
-          <div class="step">
-            <div class="step-num">01</div>
-            <h3 data-i18n="process.request">Заявка на подбор</h3>
-            <p data-i18n="process.requestText"
-              >Марка, модель, год, бюджет и комплектация — мы формируем критерии
-              поиска.</p
-            >
-          </div>
-
-          <div class="step">
-            <div class="step-num">02</div>
-            <h3 data-i18n="process.selection">Подбор за рубежом</h3>
-            <p data-i18n="process.selectionText"
-              >Ищем варианты на площадках и у продавцов в Корее, ОАЭ, Китае,
-              Японии или США. Согласовываем подходящий автомобиль.</p
-            >
-          </div>
-
-          <div class="step">
-            <div class="step-num">03</div>
-            <h3 data-i18n="process.inspection">Осмотр и выкуп</h3>
-            <p data-i18n="process.inspectionText"
-              >Независимая диагностика перед покупкой. Выкупаем только после
-              вашего подтверждения.</p
-            >
-          </div>
-
-          <div class="step">
-            <div class="step-num">04</div>
-            <h3 data-i18n="process.shipping">Международная доставка</h3>
-            <p data-i18n="process.shippingText"
-              >Организуем морскую и/или наземную перевозку в зависимости от
-              страны отправления. Маршрут и сроки согласовываем по заказу.</p
-            >
-          </div>
-
-          <div class="step">
-            <div class="step-num">05</div>
-            <h3 data-i18n="process.handover">Растаможка и выдача</h3>
-            <p data-i18n="process.handoverText"
-              >Сопровождаем таможенное оформление и подготовку документов.
-              Передаём автомобиль в согласованном месте.</p
-            >
-          </div>
-        </div>
+      <div class="doc-photo" aria-hidden="true">
+        <svg viewBox="0 0 400 150" fill="none">
+          <path d="M28 112 34 92l34-8 42-28q9-6 33-6h72q20 1 48 30l55 8q20 3 34 16l4 17-12 6H40l-12-6Z" fill="#1c212b" stroke="#3a4252"/>
+          <path d="m78 84 37-25q8-5 28-5h66q22 0 47 30Z" fill="#141821" stroke="#3a4252"/>
+          <circle cx="92" cy="116" r="20" fill="#0d0f14" stroke="#3a4252" stroke-width="4"/>
+          <circle cx="300" cy="116" r="20" fill="#0d0f14" stroke="#3a4252" stroke-width="4"/>
+          <path d="M334 96h22" stroke="#ef2637" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="doc-photo-cap" data-i18n="offer.docPhoto">Фото с площадки · 20+ снимков</span>
       </div>
-    </section>
-
-    <!-- =========================================================
-       ЗАВЕРШЁННЫЕ ДОСТАВКИ
-       ========================================================= -->
-    <section
-      class="deliveries section-pad"
-      id="deliveries"
-      aria-labelledby="deliveriesTitle"
-      ><div class="wrap">
-        <div class="section-top"
-          ><div
-            ><div class="eyebrow" data-i18n="deliveries.eyebrow"
-              >03 / ИСТОРИИ ДОСТАВОК</div
-            ><h2 id="deliveriesTitle" data-i18n-html="deliveries.title"
-              >Завершённые<br />доставки.</h2
-            ></div
-          ><p data-i18n="deliveries.description"
-            >От выбора автомобиля за рубежом до передачи ключей владельцу.
-            Истории доставок готовятся к публикации.</p
-          ></div
-        >
-        <div
-          class="deliveries-grid"
-          id="deliveryGallery"
-          tabindex="0"
-          aria-label="Истории доставок — листайте влево и вправо"
-          data-i18n-aria-label="a11y.gallery"
-        >
-          <!-- Карточка 1: вставьте ссылку Reels в DELIVERY_REELS в instagram.js. Ниже заполните сведения о доставке. -->
-          <article class="delivery-card">
-            <div class="delivery-reel" data-reel-slot>
-              <div class="delivery-reel-placeholder">
-                <span class="delivery-reel-brand">Instagram Reels</span>
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <rect
-                    x="9"
-                    y="3"
-                    width="30"
-                    height="42"
-                    rx="8"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                  />
-                  <path d="m20 16 12 8-12 8V16Z" fill="currentColor" />
-                </svg>
-                <strong data-i18n="deliveries.reel">Видео доставки</strong>
-                <p data-i18n="deliveries.reelSoon"
-                  >Скоро здесь появится видео выдачи автомобиля</p
-                >
-              </div>
-            </div>
-            <a
-              class="delivery-reel-link"
-              hidden
-              target="_blank"
-              rel="noopener noreferrer"
-              data-i18n="deliveries.openReel"
-              >Смотреть в Instagram</a
-            >
-            <div class="delivery-body"
-              ><div class="delivery-number" data-i18n="deliveries.story1"
-                >ИСТОРИЯ / 01</div
-              ><h3 data-i18n="deliveries.storyTitle">История доставки</h3>
-              <dl class="delivery-facts"
-                ><div
-                  ><dt data-i18n="deliveries.origin">Страна покупки</dt
-                  ><dd>—</dd></div
-                ><div
-                  ><dt data-i18n="deliveries.city">Город выдачи</dt
-                  ><dd>—</dd></div
-                ><div
-                  ><dt data-i18n="deliveries.time">Срок доставки</dt
-                  ><dd>—</dd></div
-                ><div
-                  ><dt data-i18n="deliveries.cost">Итоговая стоимость</dt
-                  ><dd>—</dd></div
-                ></dl
-              >
-              <!-- При наличии добавьте подлинный отзыв клиента и удалите атрибут hidden. -->
-              <blockquote class="delivery-review" hidden></blockquote>
-            </div>
-          </article>
-          <!-- Карточка 2: вставьте ссылку Reels в DELIVERY_REELS в instagram.js. Ниже заполните сведения о доставке. -->
-          <article class="delivery-card">
-            <div class="delivery-reel" data-reel-slot>
-              <div class="delivery-reel-placeholder">
-                <span class="delivery-reel-brand">Instagram Reels</span>
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <rect
-                    x="9"
-                    y="3"
-                    width="30"
-                    height="42"
-                    rx="8"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                  />
-                  <path d="m20 16 12 8-12 8V16Z" fill="currentColor" />
-                </svg>
-                <strong data-i18n="deliveries.reel">Видео доставки</strong>
-                <p data-i18n="deliveries.reelSoon"
-                  >Скоро здесь появится видео выдачи автомобиля</p
-                >
-              </div>
-            </div>
-            <a
-              class="delivery-reel-link"
-              hidden
-              target="_blank"
-              rel="noopener noreferrer"
-              data-i18n="deliveries.openReel"
-              >Смотреть в Instagram</a
-            >
-            <div class="delivery-body"
-              ><div class="delivery-number" data-i18n="deliveries.story2"
-                >ИСТОРИЯ / 02</div
-              ><h3 data-i18n="deliveries.storyTitle">История доставки</h3>
-              <dl class="delivery-facts"
-                ><div
-                  ><dt data-i18n="deliveries.origin">Страна покупки</dt
-                  ><dd>—</dd></div
-                ><div
-                  ><dt data-i18n="deliveries.city">Город выдачи</dt
-                  ><dd>—</dd></div
-                ><div
-                  ><dt data-i18n="deliveries.time">Срок доставки</dt
-                  ><dd>—</dd></div
-                ><div
-                  ><dt data-i18n="deliveries.cost">Итоговая стоимость</dt
-                  ><dd>—</dd></div
-                ></dl
-              >
-              <!-- При наличии добавьте подлинный отзыв клиента и удалите атрибут hidden. -->
-              <blockquote class="delivery-review" hidden></blockquote>
-            </div>
-          </article>
-          <!-- Карточка 3: вставьте ссылку Reels в DELIVERY_REELS в instagram.js. Ниже заполните сведения о доставке. -->
-          <article class="delivery-card">
-            <div class="delivery-reel" data-reel-slot>
-              <div class="delivery-reel-placeholder">
-                <span class="delivery-reel-brand">Instagram Reels</span>
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <rect
-                    x="9"
-                    y="3"
-                    width="30"
-                    height="42"
-                    rx="8"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                  />
-                  <path d="m20 16 12 8-12 8V16Z" fill="currentColor" />
-                </svg>
-                <strong data-i18n="deliveries.reel">Видео доставки</strong>
-                <p data-i18n="deliveries.reelSoon"
-                  >Скоро здесь появится видео выдачи автомобиля</p
-                >
-              </div>
-            </div>
-            <a
-              class="delivery-reel-link"
-              hidden
-              target="_blank"
-              rel="noopener noreferrer"
-              data-i18n="deliveries.openReel"
-              >Смотреть в Instagram</a
-            >
-            <div class="delivery-body"
-              ><div class="delivery-number" data-i18n="deliveries.story3"
-                >ИСТОРИЯ / 03</div
-              ><h3 data-i18n="deliveries.storyTitle">История доставки</h3>
-              <dl class="delivery-facts"
-                ><div
-                  ><dt data-i18n="deliveries.origin">Страна покупки</dt
-                  ><dd>—</dd></div
-                ><div
-                  ><dt data-i18n="deliveries.city">Город выдачи</dt
-                  ><dd>—</dd></div
-                ><div
-                  ><dt data-i18n="deliveries.time">Срок доставки</dt
-                  ><dd>—</dd></div
-                ><div
-                  ><dt data-i18n="deliveries.cost">Итоговая стоимость</dt
-                  ><dd>—</dd></div
-                ></dl
-              >
-              <!-- При наличии добавьте подлинный отзыв клиента и удалите атрибут hidden. -->
-              <blockquote class="delivery-review" hidden></blockquote>
-            </div>
-          </article>
-        </div>
-        <div class="delivery-controls"
-          ><span
-            class="delivery-position"
-            id="deliveryPosition"
-            aria-live="polite"
-            >1 / 3</span
-          ><div class="delivery-control-buttons"
-            ><button
-              class="delivery-control"
-              id="deliveryPrev"
-              type="button"
-              aria-label="Предыдущая доставка"
-              aria-controls="deliveryGallery"
-              disabled
-              data-i18n-aria-label="a11y.previous"
-              ><span class="arrow-w" aria-hidden="true"></span></button
-            ><button
-              class="delivery-control"
-              id="deliveryNext"
-              type="button"
-              aria-label="Следующая доставка"
-              aria-controls="deliveryGallery"
-              data-i18n-aria-label="a11y.next"
-              ><span class="arrow-e" aria-hidden="true"></span></button
-            ></div
-          ></div
-        >
-      </div></section
-    >
-
-    <!-- =========================================================
-       О КОМПАНИИ
-       ========================================================= -->
-    <section class="about section-pad" id="about"
-      ><div class="wrap about-grid"
-        ><div class="about-brand"
-          ><img
-            src="IMG.PNG"
-            alt="Логотип IsaevMotors"
-            loading="lazy"
-            data-i18n-alt="a11y.logo"
-          /><div class="about-fallback"
-            ><small data-i18n="about.tagline">ПО ВСЕМУ МИРУ. С ЗАБОТОЙ.</small
-            ><strong>Isaev<span>Motors</span></strong
-            ><p data-i18n-html="about.motto"
-              >Работаем добросовестно<br />и прозрачно.</p
-            ></div
-          ></div
-        ><div
-          ><div class="eyebrow" data-i18n="about.eyebrow">О КОМПАНИИ</div
-          ><h2 data-i18n-html="about.title"
-            >Больше ясности.<br />Меньше хлопот.</h2
-          ><p data-i18n="about.description"
-            >Занимаемся подбором и доставкой автомобилей из Кореи, ОАЭ (Дубая),
-            Китая, Японии и США в Казахстан и Россию. Помогаем пройти весь
-            процесс: от выбора модели и страны покупки до оформления и передачи
-            автомобиля.</p
-          ><p data-i18n="about.approach"
-            >Понятные условия, согласование покупки и связь на каждом этапе —
-            основа нашего подхода.</p
-          ></div
-        ></div
-      ></section
-    >
-
-    <!-- =========================================================
-       ПРЕИМУЩЕСТВА
-       ========================================================= -->
-    <section class="why section-pad" id="why">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 data-i18n="why.title">Почему выбирают IsaevMotors</h2>
-          <p data-i18n="why.description"
-            >Проверка автомобиля, понятные расходы и сопровождение на каждом
-            этапе международной доставки.</p
-          >
-        </div>
-
-        <div class="why-grid">
-          <div class="why-item">
-            <div class="why-mark">01</div>
-            <div>
-              <h3 data-i18n="why.origins">Пять направлений подбора</h3>
-              <p data-i18n="why.originsText"
-                >Сравниваем варианты в Корее, ОАЭ, Китае, Японии и США, чтобы
-                найти автомобиль под ваш запрос.</p
-              >
-            </div>
-          </div>
-
-          <div class="why-item">
-            <div class="why-mark">02</div>
-            <div>
-              <h3 data-i18n="why.inspection">Независимый осмотр до покупки</h3>
-              <p data-i18n="why.inspectionText"
-                >Технический эксперт проверяет автомобиль на месте и присылает
-                отчёт до того, как деньги уходят продавцу.</p
-              >
-            </div>
-          </div>
-
-          <div class="why-item">
-            <div class="why-mark">03</div>
-            <div>
-              <h3 data-i18n="why.costs">Прозрачный расчёт</h3>
-              <p data-i18n="why.costsText"
-                >Автомобиль, перевозка, оформление и услуги — согласовываем
-                состав расходов до покупки.</p
-              >
-            </div>
-          </div>
-
-          <div class="why-item">
-            <div class="why-mark">04</div>
-            <div>
-              <h3 data-i18n="why.support">Сопровождение на всём пути</h3>
-              <p data-i18n="why.supportText"
-                >Сопровождаем заказ от согласования автомобиля до перевозки,
-                оформления и передачи ключей.</p
-              >
-            </div>
-          </div>
-        </div>
+      <div class="doc-title">
+        <b data-i18n="offer.docCar">Марка и модель</b>
+        <span data-i18n="offer.docSpecs">Год · пробег · двигатель · привод</span>
       </div>
-    </section>
-
-    <!-- =========================================================
-       ВОПРОСЫ И ОТВЕТЫ
-       ========================================================= -->
-    <section class="faq section-pad" id="faq"
-      ><div class="wrap faq-grid"
-        ><div
-          ><div class="eyebrow" data-i18n="faq.eyebrow">ВОПРОСЫ И ОТВЕТЫ</div
-          ><h2 data-i18n-html="faq.title">Перед тем,<br />как заказать.</h2
-          ><p data-i18n="faq.description"
-            >В форме ниже можно описать свой запрос и задать дополнительные
-            вопросы.</p
-          ></div
-        ><div
-          ><details
-            ><summary data-i18n="faq.originsQuestion"
-              >Из каких стран можно привезти автомобиль?</summary
-            ><p data-i18n="faq.originsAnswer"
-              >Подбираем и доставляем автомобили из Южной Кореи, ОАЭ (Дубая),
-              Китая, Японии и США. Страну покупки выбираем вместе с вами с
-              учётом модели, бюджета и доступных предложений.</p
-            ></details
-          ><details
-            ><summary data-i18n="faq.costQuestion"
-              >Из чего складывается стоимость?</summary
-            ><p data-i18n="faq.costAnswer"
-              >Из цены автомобиля, проверки и выкупа, перевозки, таможенного
-              оформления и согласованных услуг. Итоговый расчёт зависит от
-              автомобиля, страны покупки, маршрута и места доставки.</p
-            ></details
-          ><details
-            ><summary data-i18n="faq.inspectionQuestion"
-              >Как проверяется автомобиль?</summary
-            ><p data-i18n="faq.inspectionAnswer"
-              >До покупки согласовываем осмотр и отчёт: состояние кузова,
-              салона, агрегатов и доступная история. Решение о выкупе
-              принимается после вашего подтверждения.</p
-            ></details
-          ><details
-            ><summary data-i18n="faq.timeQuestion"
-              >Сколько занимает доставка?</summary
-            ><p data-i18n="faq.timeAnswer"
-              >Срок зависит от маршрута, графика перевозчика и оформления
-              документов. Его уточняем при расчёте конкретного заказа и
-              согласовываем до покупки.</p
-            ></details
-          ><details
-            ><summary data-i18n="faq.modelQuestion"
-              >Можно заказать конкретную модель?</summary
-            ><p data-i18n="faq.modelAnswer"
-              >Да. Укажите марку, модель, желаемый год, комплектацию и
-              бюджет.</p
-            ></details
-          ><details
-            ><summary data-i18n="faq.requestQuestion"
-              >Как отправить заявку?</summary
-            ><p data-i18n="faq.requestAnswer"
-              >Заполните форму ниже: сайт подготовит текст для WhatsApp.
-              Проверьте его и нажмите «Отправить» в мессенджере.</p
-            ></details
-          ></div
-        ></div
-      ></section
-    >
-
-    <!-- =========================================================
-       КОНТАКТЫ И ФОРМА ЗАЯВКИ
-       ========================================================= -->
-    <section class="contact section-pad" id="contact">
-      <div class="wrap">
-        <div class="contact-grid">
-          <div>
-            <div class="eyebrow" data-i18n="contact.eyebrow"
-              >ОБСУДИМ ВАШ ЗАПРОС</div
-            ><h2 data-i18n-html="contact.title"
-              >Ваш следующий<br />автомобиль<br />начинается здесь.</h2
-            >
-            <p class="lead" data-i18n="contact.description">
-              Расскажите, какой автомобиль ищете. Учтём модель, бюджет, страну
-              покупки и страну доставки.
-            </p>
-
-            <!-- адресс и номер Айдос -->
-            <div class="contact-info">
-              <div>
-                <div class="lbl" data-i18n="phone">Телефон</div>
-                <div class="val"
-                  ><a href="tel:+77778880096">+7 (777) 888-00-96</a></div
-                >
-              </div>
-              <div>
-                <div class="lbl" data-i18n="contact.hoursLabel"
-                  >Часы работы</div
-                >
-                <div class="val" data-i18n="contact.hours">24/7</div>
-              </div>
-              <div class="contact-instagram">
-                <div class="lbl">Instagram</div>
-                <div class="val"
-                  ><a
-                    href="https://www.instagram.com/isaev_motors_/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Instagram isaev_motors_ — откроется в новой вкладке"
-                    data-i18n-aria-label="a11y.instagram"
-                    >@isaev_motors_ <span class="arrow-ne" aria-hidden="true"></span></a
-                  ></div
-                >
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <form id="leadForm" aria-describedby="formIntro">
-              <h3 class="form-title" data-i18n="form.title"
-                >Начнём с консультации</h3
-              >
-              <p class="form-intro" id="formIntro" data-i18n="form.intro"
-                >Оставьте имя и телефон. Пожелания к автомобилю можно добавить
-                по желанию.</p
-              >
-              <div class="form-row">
-                <div class="field"
-                  ><label for="fname" data-i18n="name">Имя</label
-                  ><input
-                    type="text"
-                    id="fname"
-                    name="fname"
-                    autocomplete="given-name"
-                    maxlength="80"
-                    placeholder="Ваше имя"
-                    required
-                    data-i18n-placeholder="form.namePlaceholder"
-                /></div>
-                <div class="field"
-                  ><label for="fphone" data-i18n="phone">Телефон</label
-                  ><div class="phone-input"
-                    ><span class="phone-prefix" aria-hidden="true">+7</span
-                    ><input
-                      type="tel"
-                      id="fphone"
-                      name="fphone"
-                      autocomplete="tel-national"
-                      inputmode="numeric"
-                      minlength="10"
-                      maxlength="10"
-                      pattern="[0-9]{10}"
-                      placeholder="7778880096"
-                      aria-describedby="phoneHint"
-                      title="Введите 10 цифр после +7"
-                      required
-                      data-i18n-title="form.phoneTitle" /></div
-                  ><small
-                    class="phone-hint"
-                    id="phoneHint"
-                    data-i18n="form.phoneHint"
-                    >10 цифр после +7</small
-                  ></div
-                >
-              </div>
-              <details class="form-details"
-                ><summary
-                  ><span data-i18n="form.wishes">Добавить пожелания</span>
-                  <span data-i18n="form.optional">необязательно</span></summary
-                ><div class="optional-fields">
-                  <div class="field full field-car"
-                    ><label for="fcar" data-i18n="form.carLabel"
-                      >Какой автомобиль интересует</label
-                    ><input
-                      type="text"
-                      id="fcar"
-                      name="fcar"
-                      maxlength="250"
-                      placeholder="Марка, модель или пожелания"
-                      data-i18n-placeholder="form.carPlaceholder"
-                  /></div>
-                  <div class="form-row"
-                    ><div class="field"
-                      ><label for="forigin" data-i18n="form.origin"
-                        >Откуда привезти</label
-                      ><select id="forigin" name="origin"
-                        ><option value="" data-i18n="form.originUndecided"
-                          >Пока не определился</option
-                        ><option value="Южная Корея" data-i18n="country.korea"
-                          >Корея</option
-                        ><option value="ОАЭ (Дубай)" data-i18n="country.dubai"
-                          >ОАЭ (Дубай)</option
-                        ><option value="Китай" data-i18n="country.china"
-                          >Китай</option
-                        ><option value="Япония" data-i18n="country.japan"
-                          >Япония</option
-                        ><option value="США" data-i18n="country.usa"
-                          >США</option
-                        ></select
-                      ></div
-                    ><div class="field"
-                      ><label for="fcountry" data-i18n="form.destination"
-                        >Куда доставить</label
-                      ><select id="fcountry" name="country"
-                        ><option value="" data-i18n="form.destinationUndecided"
-                          >Обсудим</option
-                        ><option
-                          value="Казахстан"
-                          data-i18n="country.kazakhstan"
-                          >Казахстан</option
-                        ><option value="Россия" data-i18n="country.russia"
-                          >Россия</option
-                        ></select
-                      ></div
-                    ></div
-                  >
-                  <div class="field full"
-                    ><label for="fbudget" data-i18n="budget">Бюджет</label
-                    ><input
-                      id="fbudget"
-                      name="budget"
-                      maxlength="80"
-                      placeholder="Сумма и валюта, если определились"
-                      data-i18n-placeholder="form.budgetPlaceholder"
-                  /></div> </div
-              ></details>
-              <button type="submit" class="submit-btn" data-i18n="form.submit"
-                >Продолжить в WhatsApp</button
-              >
-              <div class="form-note" data-i18n="form.note"
-                >Откроется WhatsApp с текстом заявки. Проверьте сообщение и
-                нажмите «Отправить».</div
-              >
-              <div
-                class="form-success"
-                id="formSuccess"
-                role="status"
-                aria-live="polite"
-              ></div>
-            </form>
-          </div>
-        </div>
+      <div class="doc-rows">
+        <div><span data-i18n="offer.r1">Стоимость автомобиля</span><i></i></div>
+        <div><span data-i18n="offer.r2">Логистика до Казахстана</span><i></i></div>
+        <div><span data-i18n="offer.r3">Услуга компании</span><i></i></div>
+        <div><span data-i18n="offer.r4">Растаможка</span><i></i></div>
+        <div><span data-i18n="offer.r5">Утильсбор</span><i></i></div>
+        <div><span data-i18n="offer.r6">Первичная регистрация</span><i></i></div>
+        <div><span data-i18n="offer.r7">СВХ</span><i></i></div>
       </div>
-    </section>
-
-    <!-- =========================================================
-       ПОДВАЛ
-       ========================================================= -->
-    <footer>
-      <div class="foot-wrap">
-        <div
-          >© <span id="year"></span>
-          <span data-i18n="footer.copy"
-            >IsaevMotors. Работаем добросовестно и прозрачно.</span
-          ></div
-        >
+      <div class="doc-total">
+        <span data-i18n="offer.total">Автомобиль под ключ</span>
+        <b data-i18n="offer.totalValue">₸ — итог</b>
       </div>
-    </footer>
+      <div class="doc-pages" aria-hidden="true" data-i18n="offer.pages">
+        <span>Расчёт</span><span>Комплектация</span><span>Осмотр</span><span>Фото</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- =========================================================
-       ПЛАВАЮЩАЯ КНОПКА WHATSAPP
-       ========================================================= -->
-    <a
-      class="fab"
-      href="https://wa.me/77778880096"
-      target="_blank"
-      rel="noopener"
-      aria-label="Написать в WhatsApp"
-      data-i18n-aria-label="a11y.whatsapp"
-    >
-      <svg viewBox="0 0 24 24" fill="currentColor">
-        <path
-          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.71.45 3.38 1.3 4.85L2 22l5.36-1.4a9.9 9.9 0 0 0 4.68 1.19h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.8a8.1 8.1 0 0 1 5.75 2.38 8.07 8.07 0 0 1 2.38 5.73c0 4.48-3.65 8.12-8.14 8.12a8.15 8.15 0 0 1-4.14-1.12l-.3-.17-3.18.83.85-3.1-.19-.32a8.06 8.06 0 0 1-1.24-4.32c0-4.48 3.65-8.03 8.21-8.03m-4.5 4.6c-.15 0-.4.06-.6.29-.21.24-.8.77-.8 1.88 0 1.11.81 2.18.93 2.33.11.15 1.6 2.48 3.94 3.37 1.95.75 2.34.6 2.77.56.42-.04 1.35-.55 1.54-1.08.19-.53.19-.98.13-1.08-.06-.09-.21-.15-.44-.26s-1.35-.67-1.56-.74c-.21-.08-.36-.12-.51.12-.15.24-.59.75-.72.9-.13.15-.27.17-.5.06-.24-.12-1-.37-1.9-1.17-.7-.63-1.18-1.4-1.31-1.64-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.11-.14.15-.25.23-.4.08-.16.04-.3-.02-.42-.06-.12-.51-1.28-.72-1.75-.18-.44-.37-.4-.51-.4h-.44z"
-        />
-      </svg>
+<!-- ================= Страны ================= -->
+<section class="sec" id="countries">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" data-i18n="countries.eyebrow">03 · Откуда привозим</div>
+      <h2 data-i18n="countries.title">Пять направлений. <span class="muted">Страну выбираем вместе — под модель и бюджет.</span></h2>
+    </div>
+    <div class="countries">
+      <article class="country reveal"><span class="cc">KR</span><h3 data-i18n="c.kr">Южная Корея</h3><p data-i18n="c.krt">Большой выбор автомобилей с прозрачной историей и отчётами осмотра.</p></article>
+      <article class="country reveal"><span class="cc">AE</span><h3 data-i18n="c.ae">ОАЭ · Дубай</h3><p data-i18n="c.aet">Свежие автомобили и редкие комплектации с ближневосточного рынка.</p></article>
+      <article class="country reveal"><span class="cc">CN</span><h3 data-i18n="c.cn">Китай</h3><p data-i18n="c.cnt">Новые модели китайских брендов, электромобили и гибриды.</p></article>
+      <article class="country reveal"><span class="cc">JP</span><h3 data-i18n="c.jp">Япония</h3><p data-i18n="c.jpt">Ухоженные автомобили с японского внутреннего рынка.</p></article>
+      <article class="country reveal"><span class="cc">US</span><h3 data-i18n="c.us">США</h3><p data-i18n="c.ust">Американские модели и комплектации, которых нет на нашем рынке.</p></article>
+      <article class="country country-to reveal"><span class="cc">→</span><h3 data-i18n="c.to">Казахстан / Россия</h3><p data-i18n="c.tot">Доставка, таможенное оформление и передача ключей в согласованном месте.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= О компании ================= -->
+<section class="sec sec-soft" id="about">
+  <div class="wrap about">
+    <div class="about-copy reveal">
+      <div class="eyebrow" data-i18n="about.eyebrow">04 · О компании</div>
+      <h2 data-i18n="about.title">Больше ясности. <span class="muted">Меньше хлопот.</span></h2>
+      <p class="lead" data-i18n="about.lead">Помогаем пройти весь путь: от выбора модели и страны покупки до оформления и передачи автомобиля. Понятные условия, согласование покупки и связь на каждом этапе — основа нашего подхода.</p>
+      <blockquote class="motto" data-i18n="about.motto">«Работаем добросовестно и&nbsp;прозрачно»</blockquote>
+    </div>
+    <div class="why">
+      <article class="why-card reveal"><span class="why-i">01</span><h3 data-i18n="why.1">Пять направлений подбора</h3><p data-i18n="why.1t">Сравниваем варианты в Корее, ОАЭ, Китае, Японии и США, чтобы найти машину под ваш запрос.</p></article>
+      <article class="why-card reveal"><span class="why-i">02</span><h3 data-i18n="why.2">Осмотр до покупки</h3><p data-i18n="why.2t">Эксперт проверяет автомобиль на месте и присылает отчёт до того, как деньги уходят продавцу.</p></article>
+      <article class="why-card reveal"><span class="why-i">03</span><h3 data-i18n="why.3">Прозрачный расчёт</h3><p data-i18n="why.3t">Автомобиль, перевозка, оформление и услуги — состав расходов согласовываем заранее.</p></article>
+      <article class="why-card reveal"><span class="why-i">04</span><h3 data-i18n="why.4">Сопровождение 24/7</h3><p data-i18n="why.4t">Ведём заказ от согласования автомобиля до перевозки, оформления и передачи ключей.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Хранение (презентация) ================= -->
+<section class="sec sec-dark" id="storage">
+  <div class="wrap storage">
+    <div class="storage-copy reveal">
+      <div class="eyebrow" data-i18n="storage.eyebrow">05 · Хранение в Корее</div>
+      <h2 data-i18n="storage.title">Пока готовятся документы, машина стоит под крышей. <span class="muted">Не под снегом и дождём.</span></h2>
+      <p class="lead" data-i18n="storage.lead">Большинство автомобилей мы выкупаем с лизинга — это занимает несколько месяцев, ещё несколько недель уходит на экспортные документы. Всё это время машины клиентов стоят на нашем крытом паркинге в Корее.</p>
+      <ul class="storage-facts">
+        <li><b data-i18n="storage.f1">Крытый паркинг</b><span data-i18n="storage.f1t">без влаги, снега, дождя и ветра</span></li>
+        <li><b data-i18n="storage.f2">≈ $3 000</b><span data-i18n="storage.f2t">вкладываем в содержание паркинга</span></li>
+        <li><b data-i18n="storage.f3">Месяцы</b><span data-i18n="storage.f3t">выкуп с лизинга и экспортные документы</span></li>
+      </ul>
+    </div>
+    <a class="reel promo reveal" href="videos/presentation.mp4"
+       data-teaser="videos/presentation-teaser.mp4" data-poster="videos/presentation.jpg" data-full="videos/presentation.mp4">
+      <span class="reel-play" aria-hidden="true"></span><span class="reel-n" data-i18n="storage.meta">Видео · 47 сек</span><b class="reel-title" data-i18n="storage.card">Наш паркинг в Корее</b><span class="reel-link" data-i18n="deliveries.watch">Смотреть видео ▶</span>
     </a>
+  </div>
+</section>
 
-    <!-- =========================================================
-       МОБИЛЬНАЯ ПАНЕЛЬ ДЕЙСТВИЙ
-       ========================================================= -->
-    <nav
-      class="mobile-action-bar"
-      id="mobileActions"
-      aria-label="Быстрые действия"
-      data-i18n-aria-label="a11y.actions"
-      ><a class="mobile-action-calc" href="#contact"
-        ><span data-i18n="action.estimateShort">Рассчитать</span>
-        <span class="arrow-ne" aria-hidden="true"></span></a
-      ><a
-        class="mobile-action-whatsapp"
-        href="https://wa.me/77778880096"
-        target="_blank"
-        rel="noopener noreferrer"
-        ><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M20.4 11.7a8.4 8.4 0 0 1-12.6 7.4L3 20.5l1.3-4.7A8.4 8.4 0 1 1 20.4 11.7Z"
-            stroke="currentColor"
-            stroke-width="1.6"
-          />
-          <path
-            d="m8.3 7.8 1.2 2.1-.8 1a8 8 0 0 0 4.1 4.1l1-.8 2.1 1.2c-.4 1.1-1 1.5-1.8 1.5-3.5-.2-7.4-4.1-7.6-7.6 0-.8.4-1.4 1.8-1.5Z"
-            fill="currentColor"
-          /></svg
-        >WhatsApp</a
-      ></nav
-    >
+<!-- ================= Доставки =================
+  Каждая карточка — один ролик. Атрибуты:
+    href         — ссылка на Reels (используется, если нет полного видео)
+    data-teaser  — короткий зацикленный тизер без звука, например videos/reel-1-teaser.mp4
+    data-poster  — кадр-обложка, например videos/reel-1.jpg
+    data-full    — полное сжатое видео, открывается в плеере на сайте, например videos/reel-1.mp4
+    data-title   — подпись вместо «Видео выдачи автомобиля» (например «Hyundai Palisade · Корея → Алматы»)
+  Файлы готовит scripts/compress-videos.sh. Пустые атрибуты — карточка просто ведёт в Instagram. -->
+<section class="sec" id="deliveries">
+  <div class="wrap">
+    <div class="sec-head sec-head-row reveal">
+      <div>
+        <div class="eyebrow" data-i18n="deliveries.eyebrow">06 · Доставки</div>
+        <h2 data-i18n="deliveries.title">Наши доставки.</h2>
+      </div>
+      <a class="btn btn-line" href="https://www.instagram.com/isaev_motors_/" target="_blank" rel="noopener">@isaev_motors_ <span class="arr">↗</span></a>
+    </div>
+    <div class="reels">
+      <a class="reel reveal" href="https://www.instagram.com/reel/DYj7WcHS4-Y/" target="_blank" rel="noopener"
+         data-teaser="videos/g63-almaty-teaser.mp4" data-poster="videos/g63-almaty.jpg" data-full="videos/g63-almaty.mp4">
+        <span class="reel-play" aria-hidden="true"></span><span class="reel-n"><span data-i18n="deliveries.n">Доставка</span> / 01</span><b class="reel-title" data-i18n="reel.g63">Mercedes-AMG G 63 · Корея → Алматы</b><span class="reel-link" data-i18n="deliveries.insta">Смотреть в Instagram ↗</span>
+      </a>
+      <a class="reel reveal" href="https://www.instagram.com/reel/DZqM71sMqL4/" target="_blank" rel="noopener"
+         data-teaser="videos/bmw3-belgrade-teaser.mp4" data-poster="videos/bmw3-belgrade.jpg" data-full="videos/bmw3-belgrade.mp4">
+        <span class="reel-play" aria-hidden="true"></span><span class="reel-n"><span data-i18n="deliveries.n">Доставка</span> / 02</span><b class="reel-title" data-i18n="reel.bmw3">BMW 3 серии · Корея → Белград</b><span class="reel-link" data-i18n="deliveries.insta">Смотреть в Instagram ↗</span>
+      </a>
+      <a class="reel reveal" href="https://www.instagram.com/reel/DY_-OanhAf5/" target="_blank" rel="noopener"
+         data-teaser="videos/x5-moscow-teaser.mp4" data-poster="videos/x5-moscow.jpg" data-full="videos/x5-moscow.mp4">
+        <span class="reel-play" aria-hidden="true"></span><span class="reel-n"><span data-i18n="deliveries.n">Доставка</span> / 03</span><b class="reel-title" data-i18n="reel.x5">BMW X5 · Корея → Москва</b><span class="reel-link" data-i18n="deliveries.insta">Смотреть в Instagram ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
 
-    <!-- =========================================================
-       СКРИПТЫ СТРАНИЦЫ
-       ========================================================= -->
-    <script src="script.js"></script>
-    <script src="instagram.js"></script>
-  </body>
+<!-- ================= Вопросы ================= -->
+<section class="sec sec-soft" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" data-i18n="faq.eyebrow">07 · Вопросы и ответы</div>
+      <h2 data-i18n="faq.title">Перед тем, <span class="muted">как заказать.</span></h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary data-i18n="faq.q1">Из каких стран можно привезти автомобиль?</summary><p data-i18n="faq.a1">Из Южной Кореи, ОАЭ (Дубая), Китая, Японии и США. Страну покупки выбираем вместе с вами с учётом модели, бюджета и доступных предложений.</p></details>
+      <details class="reveal"><summary data-i18n="faq.q2">Из чего складывается стоимость?</summary><p data-i18n="faq.a2">Из цены автомобиля, проверки и выкупа, перевозки, таможенного оформления, утильсбора, регистрации и услуги компании. Всё это по строкам есть в коммерческом предложении, которое вы получаете до покупки.</p></details>
+      <details class="reveal"><summary data-i18n="faq.q3">Как проверяется автомобиль?</summary><p data-i18n="faq.a3">До покупки согласовываем осмотр и отчёт: состояние кузова, салона, агрегатов и доступная история. Решение о выкупе принимаете вы.</p></details>
+      <details class="reveal"><summary data-i18n="faq.q4">Сколько занимает доставка?</summary><p data-i18n="faq.a4">Срок зависит от страны, маршрута, графика перевозчика и оформления документов. Его называем при расчёте конкретного заказа, до покупки.</p></details>
+      <details class="reveal"><summary data-i18n="faq.q5">Можно заказать конкретную модель?</summary><p data-i18n="faq.a5">Да. Укажите марку, модель, желаемый год, комплектацию и бюджет — подберём варианты.</p></details>
+      <details class="reveal"><summary data-i18n="faq.q6">Как отправить заявку?</summary><p data-i18n="faq.a6">Заполните форму ниже: сайт подготовит текст для WhatsApp. Проверьте его и нажмите «Отправить» в мессенджере. Или просто позвоните — мы на связи 24/7.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Заявка ================= -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="contact-copy">
+        <div class="eyebrow" data-i18n="contact.eyebrow">08 · Заявка</div>
+        <h2 data-i18n="contact.title">Ваш следующий автомобиль начинается здесь.</h2>
+        <p class="lead" data-i18n="contact.lead">Расскажите, что ищете. Учтём модель, бюджет, страну покупки и страну доставки.</p>
+        <ul class="contacts">
+          <li><span data-i18n="contact.phone">Телефон</span><a href="tel:+77778880096">+7 (777) 888-00-96</a></li>
+          <li><span>WhatsApp</span><a href="https://wa.me/77778880096" target="_blank" rel="noopener" data-i18n="contact.write">Написать</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/isaev_motors_/" target="_blank" rel="noopener">@isaev_motors_</a></li>
+          <li><span data-i18n="contact.hours">Часы работы</span><b>24/7</b></li>
+          <li class="wide"><span data-i18n="contact.office">Офис в Алматы</span><b class="addr" data-i18n="contact.address">мкр. Самал-2, 111, БЦ «Самал Тауэрс»</b></li>
+        </ul>
+      </div>
+
+      <form class="form" id="leadForm" novalidate>
+        <div class="f-row">
+          <label><span data-i18n="form.name">Имя</span><input name="name" autocomplete="name" required data-i18n-attr="placeholder:form.namePh" placeholder="Как к вам обращаться"></label>
+          <label><span data-i18n="form.phone">Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__"></label>
+        </div>
+        <label><span data-i18n="form.car">Какой автомобиль интересует</span><input name="car" data-i18n-attr="placeholder:form.carPh" placeholder="Например, Hyundai Palisade 2023, полный привод"></label>
+        <div class="f-row">
+          <label><span data-i18n="form.from">Откуда привезти</span>
+            <select name="from">
+              <option value="undecided" data-i18n="opt.undecided">Пока не определился</option>
+              <option value="kr" data-i18n="opt.kr">Корея</option>
+              <option value="ae" data-i18n="opt.ae">ОАЭ (Дубай)</option>
+              <option value="cn" data-i18n="opt.cn">Китай</option>
+              <option value="jp" data-i18n="opt.jp">Япония</option>
+              <option value="us" data-i18n="opt.us">США</option>
+            </select>
+          </label>
+          <label><span data-i18n="form.to">Куда доставить</span>
+            <select name="to">
+              <option value="kz" data-i18n="opt.kz">Казахстан</option>
+              <option value="ru" data-i18n="opt.ru">Россия</option>
+            </select>
+          </label>
+        </div>
+        <label><span data-i18n="form.budget">Бюджет</span><input name="budget" data-i18n-attr="placeholder:form.budgetPh" placeholder="Например, до 20 000 000 ₸"></label>
+        <p class="f-err" id="formErr" role="alert" hidden></p>
+        <button class="btn btn-red btn-full" type="submit"><span data-i18n="form.submit">Продолжить в WhatsApp</span> <span class="arr">→</span></button>
+        <p class="f-note" data-i18n="form.note">Откроется WhatsApp с готовым текстом заявки. Проверьте его и нажмите «Отправить».</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="wm">Isaev<em>Motors</em></span>
+    <p data-i18n="footer.motto">Работаем добросовестно и прозрачно.</p>
+    <div class="foot-links">
+      <a href="tel:+77778880096">+7 (777) 888-00-96</a>
+      <a href="https://www.instagram.com/isaev_motors_/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/77778880096" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <small>© <span id="year">2026</span> IsaevMotors</small>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/77778880096" target="_blank" rel="noopener" data-i18n-attr="aria-label:action.whatsapp" aria-label="Написать в WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
+
+<!-- Плеер для полного видео -->
+<dialog class="player" id="player" data-i18n-attr="aria-label:player.label" aria-label="Видео доставки">
+  <button class="player-close" type="button" data-i18n-attr="aria-label:player.close" aria-label="Закрыть">×</button>
+  <video controls playsinline preload="none"></video>
+  <a class="player-insta" href="#" target="_blank" rel="noopener" data-i18n="player.insta">Этот ролик в Instagram ↗</a>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol>
+</svg>
+
+<script src="i18n.js" defer></script>
+<script src="script.js" defer></script>
+</body>
 </html>

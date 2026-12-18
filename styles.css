@@ -344,11 +344,9 @@ h3 { font-size: 21px; letter-spacing: -.03em; line-height: 1.2; }
 
 /* Хранение (презентация) */
 .storage { display: grid; grid-template-columns: 1.2fr .8fr; gap: 72px; align-items: center; }
-.storage-copy .lead { margin: 22px 0 34px; }
-.storage-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line-dark); border-radius: 18px; overflow: hidden; }
-.storage-facts li { background: var(--dark-2); padding: 18px 18px 20px; }
-.storage-facts b { display: block; font-size: 20px; letter-spacing: -.03em; color: #fff; margin-bottom: 4px; }
-.storage-facts span { font-size: 14px; color: var(--on-dark-mut); line-height: 1.45; }
+.storage-text { margin-top: 24px; display: grid; gap: 14px; max-width: 58ch; }
+.storage-text p { color: var(--on-dark-mut); font-size: 17px; }
+.storage-text p:first-child { color: #dfe2e7; font-size: 18px; }
 .reel.promo { aspect-ratio: 9 / 16; width: 100%; max-width: 400px; justify-self: end; box-shadow: 0 40px 80px -30px #000, 0 0 0 1px rgba(255,255,255,.08); }
 .reel.promo .reel-play { width: 76px; height: 76px; top: 50%; left: 50%; right: auto; margin: -38px 0 0 -38px; background: var(--red); box-shadow: 0 0 0 10px rgba(239,38,55,.25); animation: pulse 2.4s infinite; }
 .reel.promo .reel-play::after { left: 30px; top: 25px; border-width: 13px 0 13px 20px; }
@@ -507,8 +505,7 @@ h3 { font-size: 21px; letter-spacing: -.03em; line-height: 1.2; }
   .step h3 { margin-bottom: 4px; }
   .step::after { display: none; }
   .countries, .reels, .why { grid-template-columns: 1fr; }
-  .storage-facts { grid-template-columns: 1fr; }
-  .reel.promo { flex: none; max-width: none; }
+    .reel.promo { flex: none; max-width: none; }
   .country { min-height: 0; }
   .cc { font-size: 44px; }
   .country h3 { margin-top: 18px; }
